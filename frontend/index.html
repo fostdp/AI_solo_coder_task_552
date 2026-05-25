@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>胃蠕动与食糜混合模拟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>胃蠕动与食糜混合模拟</h1>
+            <p>实时展示胃蠕动波传播与食糜流体力学运动</p>
+        </header>
+
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="simulationCanvas" width="800" height="500"></canvas>
+                <div class="legend">
+                    <span class="legend-item"><span class="legend-color chyme"></span> 食糜</span>
+                    <span class="legend-item"><span class="legend-color peristalsis"></span> 蠕动波</span>
+                    <span class="legend-item"><span class="legend-color pylorus"></span> 幽门</span>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-section">
+                    <h3>蠕动参数控制</h3>
+                    
+                    <div class="control-item">
+                        <label for="frequency">蠕动频率: <span id="frequencyValue">3</span> 次/分钟</label>
+                        <input type="range" id="frequency" min="1" max="6" step="0.5" value="3">
+                    </div>
+
+                    <div class="control-item">
+                        <label for="amplitude">蠕动幅度: <span id="amplitudeValue">15</span> mm</label>
+                        <input type="range" id="amplitude" min="5" max="30" step="1" value="15">
+                    </div>
+
+                    <div class="control-item">
+                        <label for="contraction">收缩强度: <span id="contractionValue">50</span>%</label>
+                        <input type="range" id="contraction" min="10" max="100" step="5" value="50">
+                    </div>
+
+                    <div class="control-item">
+                        <label for="emptying">排空速率: <span id="emptyingValue">20</span>%</label>
+                        <input type="range" id="emptying" min="5" max="50" step="1" value="20">
+                    </div>
+                    
+                    <div class="control-item">
+                        <label for="viscosity">食糜黏度: <span id="viscosityValue">50</span>%</label>
+                        <input type="range" id="viscosity" min="10" max="90" step="5" value="50">
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>模拟控制</h3>
+                    <div class="button-group">
+                        <button id="startBtn" class="btn btn-primary">开始模拟</button>
+                        <button id="pauseBtn" class="btn btn-secondary">暂停</button>
+                        <button id="resetBtn" class="btn btn-warning">重置</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>数据管理</h3>
+                    <div class="control-item">
+                        <label for="presetName">参数名称:</label>
+                        <input type="text" id="presetName" placeholder="输入参数名称">
+                    </div>
+                    <div class="button-group">
+                        <button id="saveBtn" class="btn btn-success">保存参数</button>
+                        <button id="loadBtn" class="btn btn-info">加载参数</button>
+                    </div>
+                    <div class="preset-list" id="presetList"></div>
+                </div>
+
+                <div class="control-section">
+                    <h3>幽门监控</h3>
+                    <div class="status-item">
+                        <span>幽门开度:</span>
+                        <span id="pylorusOpen">0</span>%
+                    </div>
+                    <div class="status-item">
+                        <span>活跃波数:</span>
+                        <span id="waveCount">0</span>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>实时状态</h3>
+                    <div class="status-item">
+                        <span>模拟时间:</span>
+                        <span id="simTime">0.0</span> 秒
+                    </div>
+                    <div class="status-item">
+                        <span>食糜总量:</span>
+                        <span id="chymeAmount">100</span>%
+                    </div>
+                    <div class="status-item">
+                        <span>混合指数:</span>
+                        <span id="mixingLevel">0</span>%
+                    </div>
+                    <div class="status-item">
+                        <span>排空量:</span>
+                        <span id="emptiedAmount">0</span>%
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>快照管理</h3>
+                    <div class="button-group">
+                        <button id="autoSnapshotBtn" class="btn btn-info">自动快照: 关</button>
+                        <button id="viewSnapshotBtn" class="btn btn-secondary">查看历史</button>
+                    </div>
+                    <div class="snapshot-history" id="snapshotHistory">
+                        <p style="font-size: 12px; color: #666;">暂无快照数据</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="simulation.js"></script>
+</body>
+</html>
